@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "jobtrack-web",
+      "runtimeExecutable": "uv",
+      "runtimeArgs": ["run", "uvicorn", "app:app", "--app-dir", "src", "--reload", "--port", "8000"],
+      "port": 8000
+    }
+  ]
+}

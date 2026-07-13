@@ -12,13 +12,16 @@ dependencies = [
     "google-genai>=2.8.0",
     "pydantic>=2.13.4",
     "python-dotenv>=1.2.2",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "python-multipart>=0.0.12",
 ]
 
 [project.scripts]
 jobtrack = "main:main"
 
 [tool.setuptools]
-py-modules = ["extractor", "main", "storage"]
+py-modules = ["app", "extractor", "main", "storage"]
 
 [tool.setuptools.package-dir]
 "" = "src"
