@@ -70,43 +70,60 @@ def update_status(company_name: str, job_title: str, new_status: str, filename: 
         print(f"Could not find a '{job_title}' application for {company_name}.")
         return False
 
+def list_applications(filename: str = CSV_FILE) -> list[dict]:
+    """Returns all saved applications as a list of dicts, skills split into a list."""
+    if not os.path.isfile(filename):
+        return []
+
+    applications = []
+    with open(filename, mode='r', newline='', encoding='utf-8') as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            row['skills'] = [skill.strip() for skill in row['skills'].split(",")] if row['skills'] else []
+            applications.append(row)
+    return applications
+
+def get_dashboard_stats(filename: str = CSV_FILE, top_n: int = 5) -> dict:
+    """Computes total applications, status breakdown, and top demanded skills."""
+    applications = list_applications(filename)
+
+    total_applications = len(applications)
+    status_counts = Counter(app['status'] for app in applications)
+
+    all_skills = []
+    for app in applications:
+        all_skills.extend(app['skills'])
+    top_skills = Counter(all_skills).most_common(top_n)
+
+    return {
+        "total_applications": total_applications,
+        "status_counts": dict(status_counts),
+        "top_skills": [{"skill": skill, "count": count} for skill, count in top_skills],
+    }
+
 def view_dashboard(filename: str = CSV_FILE):
     """Reads all saved jobs and prints a summary dashboard of statuses and skills."""
     if not os.path.isfile(filename):
         print("No applications file found.")
         return
-        
-    total_applications = 0
-    status_counts = Counter()
-    all_skills = []
-    
-    with open(filename, mode='r', newline='', encoding='utf-8') as f:
-        reader = csv.DictReader(f)
-        for row in reader:
-            total_applications += 1
-            # Tally the status (e.g., 'Applied', 'Interview Scheduled', 'Rejected')
-            status_counts[row['status']] += 1
-            
-            # Tally the skills
-            if row['skills']:
-                job_skills = [skill.strip() for skill in row['skills'].split(",")]
-                all_skills.extend(job_skills)
-                
+
+    stats = get_dashboard_stats(filename, top_n=5)
+    total_applications = stats["total_applications"]
+
     # --- Print the Dashboard ---
     print("\n" + "="*35)
     print(" JOB APPLICATION DASHBOARD ")
     print("="*35)
     print(f"Total Applications Tracked: {total_applications}")
-    
+
     print("\n--- Pipeline Status ---")
-    for status, count in status_counts.items():
+    for status, count in stats["status_counts"].items():
         # Calculate the percentage for each status
         percentage = (count / total_applications) * 100
         print(f"{status}: {count} ({percentage:.1f}%)")
 
-    if all_skills:
-        skill_counts = Counter(all_skills)
+    if stats["top_skills"]:
         print("\n--- Top 5 Demanded Skills ---")
-        for skill, count in skill_counts.most_common(5):
-            print(f"{skill}: {count} occurrences")
+        for entry in stats["top_skills"]:
+            print(f"{entry['skill']}: {entry['count']} occurrences")
     print("="*35 + "\n")

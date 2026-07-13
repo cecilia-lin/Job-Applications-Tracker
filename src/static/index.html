@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JobTrack</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>JobTrack</h1>
+    <p class="subtitle">AI-powered job application tracker</p>
+  </header>
+
+  <main>
+    <section class="card" id="dashboard">
+      <h2>Dashboard</h2>
+      <div class="dashboard-grid">
+        <div class="stat-tile">
+          <span class="stat-value" id="stat-total">0</span>
+          <span class="stat-label">Applications tracked</span>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Pipeline status</div>
+          <ul class="chip-list" id="status-breakdown"></ul>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Top skills</div>
+          <ul class="chip-list" id="top-skills"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="add-application">
+      <h2>Add Application</h2>
+      <form id="add-form">
+        <label for="job-text">Paste a job description</label>
+        <textarea id="job-text" name="text" rows="6" placeholder="Software Engineer at TechCorp Inc. Location: San Francisco, CA. Salary: $120k-$150k. Requirements: Python, React, PostgreSQL..."></textarea>
+
+        <label for="job-file">...or upload a text file</label>
+        <input type="file" id="job-file" name="file" accept=".txt,text/plain" />
+
+        <button type="submit" id="add-submit">Analyze &amp; Save</button>
+        <p class="form-status" id="add-status"></p>
+      </form>
+    </section>
+
+    <section class="card" id="applications">
+      <h2>Applications</h2>
+      <div class="table-wrap">
+        <table id="applications-table">
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Title</th>
+              <th>Location</th>
+              <th>Pay</th>
+              <th>Status</th>
+              <th>Date Applied</th>
+              <th>Skills</th>
+            </tr>
+          </thead>
+          <tbody id="applications-body">
+            <tr><td colspan="7" class="empty-row">No applications yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
